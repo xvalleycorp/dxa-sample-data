@@ -1,0 +1,14 @@
+DXA Sample Data (dxa-sample-data)
+Copyright 2026 xValley Corp / DXA Consulting (Steve VU - Vu Minh Tung)
+
+This product is developed as part of the DXA Ecosystem (https://www.dxa.io.vn)
+and released under the Apache License, Version 2.0 (see LICENSE).
+
+The generator for the five base tables (src/domains/legacy.ts) is carried over
+from dxa-analytics (same copyright holder, Apache-2.0).
+
+All data produced by this software is synthetic. Email addresses use the
+reserved domain example.com (RFC 2606), IP addresses use the documentation
+ranges of RFC 5737, and national ID numbers use the unassigned province code
+000. Any resemblance to real persons, businesses, identifiers or addresses is
+coincidental.
