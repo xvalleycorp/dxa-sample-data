@@ -1,0 +1,21 @@
+{
+  "name": "dxa-sample-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bộ dữ liệu mẫu dùng chung cho nhóm Data của DXA (Lakehouse, Analytics, Governance, KnowledgeBase, FeatureStore, MLOps) — công ty giả lập acme-vn.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "generate": "node src/cli.ts",
+    "generate:s": "node src/cli.ts --scale s",
+    "generate:m": "node src/cli.ts --scale m",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  }
+}
