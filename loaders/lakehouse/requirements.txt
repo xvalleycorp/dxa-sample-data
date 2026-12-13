@@ -1,0 +1,3 @@
+# Loader Python cho DXA Lakehouse — chỉ thành phần giấy phép mở dễ dãi.
+# pyiceberg: Apache-2.0 · pyarrow: Apache-2.0 · SQLAlchemy (extra sql-sqlite, chỉ cho chạy thử --local): MIT
+pyiceberg[pyarrow,sql-sqlite]==0.10.0
