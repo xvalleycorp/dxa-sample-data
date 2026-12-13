@@ -59,10 +59,10 @@ Black Friday; tải CSKH tăng sau đợt bán lớn.
 
 Số lượng chính xác và khoá mẫu nằm trong `quality-defects.json` của mỗi lần sinh.
 
-## Nạp vào Lakehouse (bước sau, cần duyệt tạo tài nguyên)
+## Nạp vào Lakehouse
 
-1. Tạo org demo `acme-vn` qua control-plane của Lakehouse → bucket `dxa-lh-acme-vn` + Basin Catalog.
-2. Batch: ghi `data/**` thành bảng Iceberg `<domain>.<product>` (DuckDB + Iceberg REST catalog, hoặc Basin Pipelines sink).
-3. Streaming: phát lại `order_events_raw.ndjson` theo `occurred_at` vào một stream Basin Pipelines → bảng `commerce.order_events_raw`.
-4. Đăng ký nguồn và hợp đồng cột từ `catalog.json`; Governance nhập domain, product, glossary.
+1. Org demo `acme-vn` tạo qua control-plane (2026-12-13): bucket `dxa-lh-acme-vn` + Basin Catalog, 7 domain theo `catalog.json`.
+2. Streaming: `order_events_raw.ndjson` phát lại vào stream Basin Pipelines → bảng `commerce.order_events_raw` (đã nạp cỡ S). Stream dùng envelope chuẩn DXA nên `event_id`, `order_id` nằm trong `payload`.
+3. Batch: `loaders/lakehouse/load.py` — với mỗi bảng, **đăng ký trước** qua `POST /v1/orgs/:org/domains/:domain/tables` (control-plane kiểm chính sách nơi đặt dữ liệu), được chấp nhận mới ghi bảng Iceberg `<domain>.<product>` bằng PyIceberg qua Iceberg REST. Bảng `important` ghi `cross_border_ref = DEMO-SYNTHETIC-ACME-VN` (mã demo, không phải hồ sơ thật); `finance.cogs_ledger_curated` (domain `sovereign`) bị chặn có chủ đích — cảnh demo chủ quyền dữ liệu.
+4. Governance nhập domain, product, glossary từ `catalog.json`.
 5. KB: nạp `kb/*.md` vào org acme-vn của dxa-knowledgebase.

@@ -65,6 +65,21 @@ Kết quả ở `out/<cỡ>/`:
 | ml | fraud_labels | ~2.800 | Nhãn gian lận đến trễ |
 | ml | demand_daily | 13.195 | Dự báo nhu cầu theo SKU |
 
+## Nạp vào DXA Lakehouse
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r loaders/lakehouse/requirements.txt
+npm run generate:s
+# chạy thử: Catalog SQLite cục bộ, không gọi mạng
+.venv/bin/python loaders/lakehouse/load.py --size s --local /tmp/acme-ice
+# nạp thật: cần CF_R2_CATALOG_TOKEN (R2 Admin Read & Write) và LAKEHOUSE_ADMIN_TOKEN trong môi trường
+.venv/bin/python loaders/lakehouse/load.py --size s \
+  --catalog-uri https://catalog.cloudflarestorage.com/<account>/dxa-lh-acme-vn \
+  --warehouse <account>_dxa-lh-acme-vn
+```
+
+Mỗi bảng được đăng ký với control-plane trước; bị chính sách nơi đặt dữ liệu từ chối thì không ghi. Chạy lại an toàn: bảng đã có dữ liệu được bỏ qua (dùng `--replace` để ghi lại).
+
 Chi tiết thiết kế và ma trận năng lực theo từng sản phẩm DXA: [docs/design.md](docs/design.md).
 
 ## Giấy phép
