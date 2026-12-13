@@ -48,6 +48,8 @@ ROOT = Path(__file__).resolve().parents[2]
 STREAM_TABLES = {"commerce.order_events_raw"}
 DEFAULT_LAKEHOUSE = "https://control.lakehouse.dxa.io.vn"
 CHUNK_ROWS = 500_000
+# Cloudflare chặn chữ ký mặc định "Python-urllib" (lỗi 1010) → luôn gửi user-agent riêng.
+USER_AGENT = "dxa-sample-data-loader/0.1"
 
 
 def iceberg_type(t: str):
@@ -154,17 +156,18 @@ def register(base: str, admin_token: str, org: str, product: dict, *, source_ref
     req = urllib.request.Request(
         f"{base}/v1/orgs/{org}/domains/{domain}/tables",
         data=json.dumps({k: v for k, v in body.items() if v is not None}).encode(),
-        headers={"authorization": f"Bearer {admin_token}", "content-type": "application/json"},
+        headers={"authorization": f"Bearer {admin_token}", "content-type": "application/json", "user-agent": USER_AGENT},
         method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return "registered", json.load(r).get("fqn", "")
     except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", "replace")
         try:
-            j = json.load(e)
-        except Exception:  # noqa: BLE001
-            j = {}
+            j = json.loads(raw)
+        except ValueError:
+            j = {"error": raw.strip()[:200]}
         msg = str(j.get("error", "")) + (f" — {j['message']}" if j.get("message") else "")
         if e.code == 409 and "đã tồn tại" in msg:
             return "exists", msg
